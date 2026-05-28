@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mech Coach" />
+  <title>Mech Equation Coach</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mechanical interview prep</p>
+        <h1>Equation Coach</h1>
+      </div>
+      <button id="installHelpBtn" class="ghost-btn" title="Install help">iPhone</button>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <div class="hero-text">
+          <p id="dailyPrompt" class="daily-prompt">Choose the right balance. Then derive the useful estimate.</p>
+          <div class="stats-row">
+            <div><strong id="statMastered">0</strong><span>mastered</span></div>
+            <div><strong id="statDue">0</strong><span>due</span></div>
+            <div><strong id="statStreak">0</strong><span>streak</span></div>
+          </div>
+        </div>
+        <div class="progress-donut" aria-label="Daily progress">
+          <svg viewBox="0 0 42 42">
+            <circle class="donut-bg" cx="21" cy="21" r="16"></circle>
+            <circle id="dailyDonut" class="donut-ring" cx="21" cy="21" r="16"></circle>
+          </svg>
+          <span id="dailyCount">0/20</span>
+        </div>
+      </section>
+
+      <nav class="mode-grid" aria-label="Modes">
+        <button class="mode-btn active" data-mode="deck">Drill</button>
+        <button class="mode-btn" data-mode="weak">Weak cards</button>
+        <button class="mode-btn" data-mode="chains">Chains</button>
+        <button class="mode-btn" data-mode="map">Equation map</button>
+        <button class="mode-btn" data-mode="browse">Browse</button>
+      </nav>
+
+      <section id="deckControls" class="controls-panel">
+        <label for="topicFilter">Deck</label>
+        <select id="topicFilter"></select>
+        <button id="shuffleBtn" class="secondary-btn">Shuffle</button>
+      </section>
+
+      <section id="cardStage" class="card-stage" aria-live="polite">
+        <article id="flashcard" class="flashcard" tabindex="0">
+          <div class="card-front">
+            <div class="card-meta">
+              <span id="cardTopic" class="topic-badge">Topic</span>
+              <span id="cardType" class="type-badge">type</span>
+              <span id="cardLevel" class="level-badge">L1</span>
+            </div>
+            <h2 id="cardTitle">Loading…</h2>
+            <p id="cardPrompt" class="prompt"></p>
+            <div id="cardEquation" class="equation"></div>
+            <p class="tap-hint">Tap card to reveal · swipe left/right to score</p>
+          </div>
+          <div class="card-back" hidden>
+            <h3>Answer</h3>
+            <div id="cardAnswer" class="answer"></div>
+            <div id="cardWhen" class="when"></div>
+            <details id="exampleDetails" class="detail-block">
+              <summary>Worked example</summary>
+              <p id="exampleQuestion"></p>
+              <p id="exampleAnswer" class="worked"></p>
+            </details>
+            <details id="derivationDetails" class="detail-block">
+              <summary>Derivation / reasoning trail</summary>
+              <p id="cardDerivation"></p>
+            </details>
+          </div>
+        </article>
+        <div class="rating-row">
+          <button id="missedBtn" class="rating missed">Missed</button>
+          <button id="shakyBtn" class="rating shaky">Shaky</button>
+          <button id="knewBtn" class="rating knew">Knew</button>
+          <button id="masteredBtn" class="rating mastered">Mastered</button>
+        </div>
+      </section>
+
+      <section id="mapStage" class="panel" hidden></section>
+      <section id="browseStage" class="panel" hidden>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Search equations, topics, examples…" />
+          <button id="resetProgressBtn" class="danger-btn">Reset progress</button>
+        </div>
+        <div id="browseList" class="browse-list"></div>
+      </section>
+      <section id="installStage" class="panel" hidden>
+        <h2>Open this on your iPhone</h2>
+        <ol>
+          <li>Host this folder on GitHub Pages, Netlify, Cloudflare Pages or any HTTPS static host.</li>
+          <li>Open the hosted URL in Safari on your iPhone.</li>
+          <li>Tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
+          <li>Launch it from the icon. It will cache itself for offline use after the first load.</li>
+        </ol>
+        <p class="small-note">It also runs locally on desktop by opening <code>index.html</code>. Offline install features need HTTPS hosting.</p>
+      </section>
+    </main>
+  </div>
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
